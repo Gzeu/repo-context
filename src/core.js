@@ -57,7 +57,7 @@ export function extractEnvNames(text) {
 
 export function extractCiCommands(files) {
   const cmds = new Set();
-  for (const rel of files) {
+  for (const rel of Object.keys(files)) {
     if (!/^\.github\/workflows\/[^/]+\.ya?ml$/i.test(rel)) continue;
     for (const line of String(files[rel] || "").split(/\r?\n/)) {
       const m = line.match(/^\s*-\s*run:\s*(.+?)\s*$/);
