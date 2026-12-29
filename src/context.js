@@ -179,7 +179,11 @@ function renderMarkdown(ctx, maxBytes = 12000) {
   let text = out.join("\n") + "\n";
   const limit = Math.max(256, Number(maxBytes) || 12000);
   if (Buffer.byteLength(text, "utf8") > limit) {
-    text = text.slice(0, limit - 40) + "\n… [context trunchiat la limita de bytes]\n";
+    const suffix = "\n… [context trunchiat la limita de bytes]\n";
+    let budget = limit - Buffer.byteLength(suffix, "utf8");
+    let cut = text.slice(0, budget);
+    while (Buffer.byteLength(cut, "utf8") > budget) cut = cut.slice(0, -1);
+    text = cut + suffix;
   }
   return text;
 }
