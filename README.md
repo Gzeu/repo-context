@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/Gzeu/repo-context/actions/workflows/ci.yml/badge.svg)](https://github.com/Gzeu/repo-context/actions)
 [![Pages](https://img.shields.io/badge/GitHub%20Pages-live-0d9488)](https://gzeu.github.io/repo-context/)
+[![Node 20+](https://img.shields.io/badge/Node-20%2B-339933)](https://nodejs.org/)
+[![Dependencies: zero](https://img.shields.io/badge/Dependencies-zero-059669)](#quick-start)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4f46e5)](LICENSE)
 
 **Turn any repo into an AI-ready context.** A zero-dependency Node CLI and browser workbench that generates a compact Markdown or JSON brief for AI agents: detected stack, clean file tree, npm scripts, CI commands, environment variables, README summary and TODO/FIXMEs — capped to an exact byte budget.
@@ -41,9 +43,13 @@ console.log(renderMarkdown(ctx, 4000));
 
 Exclusions: `node_modules`, `dist`, `build`, `coverage`, `.git`, `__pycache__`, `.venv`, `target`, `vendor`, lockfiles and binary media extensions.
 
-## Screenshot
+## Screenshots
 
-![repo-context generator](assets/screenshot-desktop.png)
+Captured from the interactive generator with the built-in demo project loaded.
+
+| Desktop | Mobile |
+| --- | --- |
+| ![Desktop generator](assets/screenshot-desktop.png) | ![Mobile generator](assets/screenshot-mobile.png) |
 
 ## Testing
 
