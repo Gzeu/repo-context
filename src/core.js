@@ -111,7 +111,7 @@ export function analyzeFiles(fileMap, opts = {}) {
     truncatedTree: all.length > maxFiles,
     files,
     package: pkg,
-    ciCommands: extractCiCommands(files),
+    ciCommands: extractCiCommands(fileMap),
     envVars: extractEnvNames(blob),
     readmeSummary: readme,
     todos,
