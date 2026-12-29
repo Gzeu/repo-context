@@ -1,0 +1,12 @@
+{
+  "name": "repo-context",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Generează context compact (Markdown/JSON) al unui repo pentru agenți AI.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "context": "node src/cli.js ."
+  },
+  "license": "MIT"
+}
