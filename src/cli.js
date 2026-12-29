@@ -28,14 +28,19 @@ function main(argv) {
     return 2;
   }
 
-  const ctx = collectContext(target);
-  const out = format === "json" ? JSON.stringify(ctx, null, 2) + "\n" : renderMarkdown(ctx, maxBytes);
-  if (outFile) {
-    fs.mkdirSync(path.dirname(path.resolve(outFile)), { recursive: true });
-    fs.writeFileSync(outFile, out, "utf8");
-    console.error(`Scris: ${outFile} (${Buffer.byteLength(out, "utf8")} bytes)`);
-  } else {
-    process.stdout.write(out);
+  try {
+    const ctx = collectContext(target);
+    const out = format === "json" ? JSON.stringify(ctx, null, 2) + "\n" : renderMarkdown(ctx, maxBytes);
+    if (outFile) {
+      fs.mkdirSync(path.dirname(path.resolve(outFile)), { recursive: true });
+      fs.writeFileSync(outFile, out, "utf8");
+      console.error(`Scris: ${outFile} (${Buffer.byteLength(out, "utf8")} bytes)`);
+    } else {
+      process.stdout.write(out);
+    }
+  } catch (err) {
+    console.error(`Eroare: ${err.message}`);
+    return 1;
   }
   return 0;
 }
