@@ -15,16 +15,16 @@ function main(argv) {
     else if (a === "--max-bytes" || a === "-b") maxBytes = Number(argv[++i]);
     else if (a === "--out" || a === "-o") outFile = argv[++i];
     else if (a === "--help" || a === "-h") {
-      console.log("Folosire: node src/cli.js [director] [--format md|json] [--max-bytes 12000] [--out fisier]");
+      console.log("Usage: node src/cli.js [directory] [--format md|json] [--max-bytes 12000] [--out file]");
       return 0;
     } else if (!a.startsWith("-")) target = a;
     else {
-      console.error(`Opțiune necunoscută: ${a}`);
+      console.error(`Unknown option: ${a}`);
       return 2;
     }
   }
   if (!["md", "json"].includes(format) || !Number.isFinite(maxBytes) || maxBytes < 256) {
-    console.error("Argumenți invalizi: --format trebuie md|json, --max-bytes >= 256");
+    console.error("Invalid arguments: --format must be md|json, --max-bytes >= 256");
     return 2;
   }
 
@@ -35,12 +35,12 @@ function main(argv) {
       const fullPath = path.resolve(outFile);
       fs.mkdirSync(path.dirname(fullPath), { recursive: true });
       fs.writeFileSync(fullPath, out, "utf8");
-      console.error(`Scris: ${fullPath} (${Buffer.byteLength(out, "utf8")} bytes)`);
+      console.error(`Wrote: ${fullPath} (${Buffer.byteLength(out, "utf8")} bytes)`);
     } else {
       process.stdout.write(out);
     }
   } catch (err) {
-    console.error(`Eroare: ${err.message}`);
+    console.error(`Error: ${err.message}`);
     return 1;
   }
   return 0;

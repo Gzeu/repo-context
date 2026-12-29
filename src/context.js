@@ -15,7 +15,7 @@ function walk(root, maxFiles) {
       const abs = path.join(dir, e.name);
       const rel = path.relative(root, abs).split(path.sep).join("/");
       if (e.isDirectory()) {
-        if (!shouldInclude(rel + "/")) stack.push(abs);
+        if (shouldInclude(rel + "/")) stack.push(abs);
       } else if (e.isFile() && shouldInclude(rel)) {
         files.push(rel);
         if (files.length >= maxFiles) break;

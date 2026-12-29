@@ -1,12 +1,11 @@
-# Note de release — Gzeu/repo-context
+# Release notes — Gzeu/repo-context
 
-Bump sugerat din mesajele de commit: **patch** (major = schimbări incompatibile, minor = funcționalități noi, patch = corecții).
-Tag sugerat: verifică local cu `git tag --sort=-v:refname | head -5` și alege următoarea versiune; dacă e primul release, începe cu v1.0.0.
+Suggested bump from commit messages: **patch** (major = breaking changes, minor = new features, patch = fixes).
+Suggested tag: check locally with `git tag --sort=-v:refname | head -5` and choose the next version; for a first release start with v1.0.0.
 
-## 🔧 Altele
+## Changes
 - Merge pull request #1 from Gzeu/lab/evolve-6v89ri
-- evoluție cod (îmbunătățire AI (validată de CI))
-- fișiere de bază + corecții CI
-- cod, teste și CI pentru repo-context
-- Generează context compact Markdown/JSON al unui repo pentru agenți AI — arbore, scripturi, comenzi CI, env, TODO-uri. Zero dependențe.
-
+- Code evolution (AI-assisted improvement validated by CI)
+- Base files and CI fixes
+- Code, tests and CI for repo-context
+- Generate compact Markdown/JSON context from a repository for AI agents — file tree, scripts, CI commands, env vars and TODOs. Zero dependencies.

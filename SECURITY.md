@@ -1,9 +1,9 @@
-# Politica de securitate
+# Security Policy
 
-## Raportarea vulnerabilităților
-Te rog să nu deschizi un issue public pentru probleme de securitate.
-Trimite un e-mail privat la adresa din profilul meu sau folosește
+## Reporting a vulnerability
+Please do not open a public issue for security problems.
+Send a private email to the address on my GitHub profile, or use
 GitHub Private Vulnerability Reporting (Security → Report a vulnerability).
 
-## Răspuns
-Confirm primirea în maximum 7 zile și lucrez la remediere înainte de orice divulgare publică.
+## Response
+I will acknowledge receipt within 7 days and work on a fix before any public disclosure.

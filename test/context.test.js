@@ -17,14 +17,14 @@ function fixture() {
     scripts: { test: "node --test", build: "echo ok" },
     dependencies: { chalk: "^5.0.0" },
   }));
-  fs.writeFileSync(path.join(dir, "README.md"), "# Demo\n\nUn tool mic.\n");
+  fs.writeFileSync(path.join(dir, "README.md"), "# Demo\n\nA small tool.\n");
   fs.writeFileSync(path.join(dir, "index.js"), "const k = process.env.API_KEY;\n// TODO: docs\n");
   fs.mkdirSync(path.join(dir, ".github", "workflows"), { recursive: true });
   fs.writeFileSync(path.join(dir, ".github", "workflows", "ci.yml"), "jobs:\n  test:\n    steps:\n      - run: npm test\n");
   return dir;
 }
 
-test("detectează stack-ul, scripturile, env-urile și comenzile CI", () => {
+test("detects stack, scripts, env vars and CI commands", () => {
   const dir = fixture();
   const ctx = collectContext(dir);
   assert.equal(ctx.name, "demo-app");
@@ -38,7 +38,7 @@ test("detectează stack-ul, scripturile, env-urile și comenzile CI", () => {
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
-test("renderMarkdown respectă limita de bytes", () => {
+test("renderMarkdown respects the byte limit", () => {
   const dir = fixture();
   const md = renderMarkdown(collectContext(dir), 300);
   assert.ok(Buffer.byteLength(md, "utf8") <= 300);
@@ -46,7 +46,7 @@ test("renderMarkdown respectă limita de bytes", () => {
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
-test("CLI produce JSON valid", () => {
+test("CLI produces valid JSON", () => {
   const dir = fixture();
   const out = execFileSync(process.execPath, [path.resolve("src/cli.js"), dir, "--format", "json"], { encoding: "utf8" });
   const data = JSON.parse(out);
