@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>repo-context — Turn any repo into an AI-ready context</title>
+  <meta name="description" content="Generate compact Markdown or JSON context from a repository for AI agents: file tree, scripts, CI commands, environment variables and TODOs. Zero dependencies.">
+  <meta property="og:title" content="repo-context — Turn any repo into an AI-ready context">
+  <meta property="og:description" content="Browser workbench + zero-dependency Node CLI. One pure core, exact byte-budget control.">
+  <meta property="og:image" content="assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="assets/template.css">
+</head>
+<body class="tp-root" data-theme="light">
+  <a class="tp-skip" href="#workbench">Skip to generator</a>
+
+  <header class="tp-nav">
+    <div class="tp-container tp-nav-inner">
+      <a class="tp-brand" href="#top"><span class="tp-logo">RC</span> repo-context</a>
+      <nav class="tp-nav-links" data-tp-nav-links aria-label="Main navigation">
+        <a href="#workbench">Generator</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#cli">CLI &amp; API</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="tp-nav-actions">
+        <button class="tp-icon-btn" type="button" data-tp-theme aria-label="Toggle theme">🌙</button>
+        <a class="tp-btn tp-btn-sm tp-btn-ghost" href="https://github.com/Gzeu/repo-context" target="_blank" rel="noopener">GitHub ↗</a>
+        <button class="tp-icon-btn tp-menu-btn" type="button" data-tp-menu aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="tp-hero">
+      <div class="tp-container tp-hero-grid">
+        <div>
+          <span class="tp-eyebrow">Node + Browser · Zero dependencies · MIT</span>
+          <h1>Turn any repo into an AI-ready context.</h1>
+          <p class="tp-lead">Stop pasting entire directories into prompts. <code>repo-context</code> produces a compact, structured Markdown or JSON brief: detected stack, clean file tree, npm scripts, CI commands, environment variables, README summary and TODOs — capped to an exact byte budget.</p>
+          <div class="tp-badges">
+            <span class="tp-badge">Pure shared core</span>
+            <span class="tp-badge">Markdown &amp; JSON</span>
+            <span class="tp-badge">Exact byte limit</span>
+            <span class="tp-badge">Workspace-only</span>
+          </div>
+          <div class="tp-hero-actions">
+            <a class="tp-btn tp-btn-primary" href="#workbench">Open generator ↓</a>
+            <a class="tp-btn" href="#cli">Use the CLI</a>
+          </div>
+        </div>
+        <div class="tp-hero-card">
+          <div class="tp-browser-bar"><span class="tp-dot"></span><span class="tp-dot"></span><span class="tp-dot"></span><span class="tp-browser-title">context.md</span></div>
+          <pre class="tp-code" style="font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere"># Repo context: demo-agent-app
+
+Stack: Node/JS · 6 files
+
+## npm scripts
+- `npm run test` → `node --test`
+- `npm run build` → `node src/build.js`
+
+## CI commands
+- `npm test`
+
+## Environment variables
+`API_KEY`, `PORT`
+
+## File tree
+.github/workflows/ci.yml
+package.json · README.md · src/index.js
+src/context.js · test/smoke.test.js</pre>
+          <p class="tp-soft" style="margin:14px 0 0">Generated from the pure core — same output in Node and browser.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tp-section tp-section-alt" id="workbench">
+      <div class="tp-container">
+        <div class="tp-section-head">
+          <span class="tp-eyebrow">Interactive generator</span>
+          <h2>Build a context brief right here</h2>
+          <p class="tp-lead">Upload files or a whole folder (roots are stripped automatically), or start from the demo project. Lockfiles, binaries and <code>node_modules</code> are excluded by the same rules as the CLI.</p>
+        </div>
+        <div class="tp-workbench">
+          <div class="tp-toolbar">
+            <button class="tp-btn tp-btn-sm tp-btn-teal" type="button" id="demoBtn">Load demo</button>
+            <button class="tp-btn tp-btn-sm" type="button" id="uploadBtn">Upload files</button>
+            <button class="tp-btn tp-btn-sm" type="button" id="folderBtn">Upload folder</button>
+            <input type="file" id="fileInput" multiple hidden>
+            <input type="file" id="folderInput" webkitdirectory multiple hidden>
+            <button class="tp-btn tp-btn-sm" type="button" id="copyBtn">Copy</button>
+            <button class="tp-btn tp-btn-sm" type="button" id="downloadBtn">Download</button>
+            <span class="tp-spacer"></span>
+            <label class="tp-pill">Format <select id="formatSel" style="width:auto;padding:2px 6px;border:none;background:transparent;font-weight:600"><option value="md">Markdown</option><option value="json">JSON</option></select></label>
+            <label class="tp-pill">Max bytes <input type="number" id="maxBytesInput" value="6000" min="256" style="width:84px;padding:2px 6px;border:none;background:transparent;font-weight:600"></label>
+          </div>
+          <div class="tp-split">
+            <div class="tp-pane" style="display:flex;flex-direction:column;justify-content:center;gap:14px">
+              <div>
+                <div class="tp-pane-label"><span>Project name</span></div>
+                <input type="text" id="projectNameInput" value="demo-agent-app">
+              </div>
+              <div class="tp-grid tp-grid-2">
+                <div class="tp-card" style="padding:14px"><div class="tp-stat" id="statFiles" style="font-size:22px">—</div><div class="tp-stat-label">Analyzed files</div></div>
+                <div class="tp-card" style="padding:14px"><div class="tp-stat" id="statStack" style="font-size:17px;line-height:1.4">—</div><div class="tp-stat-label">Detected stack</div></div>
+                <div class="tp-card" style="padding:14px"><div class="tp-stat" id="statEnv" style="font-size:22px">—</div><div class="tp-stat-label">Env variables</div></div>
+                <div class="tp-card" style="padding:14px"><div class="tp-stat" id="statTodos" style="font-size:22px">—</div><div class="tp-stat-label">TODO / FIXME</div></div>
+              </div>
+              <div class="tp-callout"><span aria-hidden="true">🔒</span><div>Files are read in your browser only. Nothing is uploaded or sent to a server.</div></div>
+            </div>
+            <div class="tp-pane">
+              <div class="tp-pane-label"><span>Generated context</span><span class="tp-soft" id="statBytes">0 B</span></div>
+              <textarea id="outEl" class="tp-editor" readonly spellcheck="false"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tp-section" id="screenshots">
+      <div class="tp-container">
+        <div class="tp-section-head"><span class="tp-eyebrow">Real screenshots</span><h2>The actual interface</h2><p class="tp-lead">Captured from the running generator with the demo project loaded — no mockups.</p></div>
+        <figure class="tp-shot">
+          <img src="assets/screenshot-desktop.png" alt="repo-context workbench generating Markdown context from a demo project" loading="lazy">
+          <figcaption>Live generator — analyzed file stats and byte-budgeted Markdown output.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="tp-section tp-section-alt" id="cli">
+      <div class="tp-container">
+        <div class="tp-section-head"><span class="tp-eyebrow">CLI &amp; API</span><h2>Same core, zero duplication</h2><p class="tp-lead"><code>src/core.js</code> is a pure ESM module used by both the Node CLI and the browser workbench. The CLI only adds filesystem walking.</p></div>
+        <div class="tp-code-wrap">
+          <pre class="tp-code"><code id="cliCodeEl">node src/cli.js .                              # Markdown to stdout
+node src/cli.js . --max-bytes 6000 --out ctx.md
+node src/cli.js . --format json &gt; context.json
+
+// Pure API (Node or browser ESM):
+import { analyzeFiles, renderMarkdown } from "./src/core.js";
+const ctx = analyzeFiles({ "package.json": "{...}", "src/app.js": "..." });
+const prompt = renderMarkdown(ctx, 8000);</code></pre>
+          <button class="tp-btn tp-btn-sm tp-copy-code" type="button" data-tp-copy="#cliCodeEl">Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tp-section" id="faq">
+      <div class="tp-container" style="max-width:780px">
+        <div class="tp-section-head"><span class="tp-eyebrow">FAQ</span><h2>Common questions</h2></div>
+        <details class="tp-faq"><summary>What gets excluded?</summary><p>Dependency and build directories (<code>node_modules</code>, <code>dist</code>, <code>coverage</code>, <code>.git</code>, <code>target</code>, <code>__pycache__</code>, …), lockfiles and binary extensions (images, archives, fonts, audio, video).</p></details>
+        <details class="tp-faq"><summary>How does the byte limit work?</summary><p><code>renderMarkdown</code> encodes with <code>TextEncoder</code> and trims on character boundaries so multi-byte Unicode text can never exceed the requested limit. The JSON format is structural and is not truncated.</p></details>
+        <details class="tp-faq"><summary>Does the browser upload my files?</summary><p>No. File contents are read with the browser File API and processed in-memory. There is no backend and no third-party script.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="tp-footer">
+    <div class="tp-container tp-footer-inner">
+      <span>repo-context · MIT License · Zero dependencies</span>
+      <span><a href="https://github.com/Gzeu/repo-context" target="_blank" rel="noopener">Source &amp; tests ↗</a> · <a href="https://gzeu.github.io/repo-context/">Live page</a></span>
+    </div>
+  </footer>
+
+  <script type="module" src="./assets/browser.js"></script>
+</body>
+</html>

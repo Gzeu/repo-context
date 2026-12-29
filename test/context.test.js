@@ -5,6 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { collectContext, renderMarkdown } from "../src/context.js";
+import { analyzeFiles } from "../src/core.js";
 
 function fixture() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "repo-context-"));
@@ -50,5 +51,20 @@ test("CLI produce JSON valid", () => {
   const out = execFileSync(process.execPath, [path.resolve("src/cli.js"), dir, "--format", "json"], { encoding: "utf8" });
   const data = JSON.parse(out);
   assert.equal(data.name, "demo-app");
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("pure core matches filesystem collector and excludes noise", () => {
+  const dir = fixture();
+  const disk = collectContext(dir);
+  const map = {};
+  for (const rel of disk.files) map[rel] = fs.readFileSync(path.join(dir, rel), "utf8");
+  map["node_modules/ignored/secret.js"] = "ignored";
+  map["package-lock.json"] = "{}";
+  const pure = analyzeFiles(map, { name: "demo-app" });
+  assert.equal(pure.name, disk.name);
+  assert.deepEqual(pure.files, disk.files);
+  assert.deepEqual(pure.envVars, disk.envVars);
+  assert.deepEqual(pure.ciCommands, disk.ciCommands);
   fs.rmSync(dir, { recursive: true, force: true });
 });
