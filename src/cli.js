@@ -32,9 +32,10 @@ function main(argv) {
     const ctx = collectContext(target);
     const out = format === "json" ? JSON.stringify(ctx, null, 2) + "\n" : renderMarkdown(ctx, maxBytes);
     if (outFile) {
-      fs.mkdirSync(path.dirname(path.resolve(outFile)), { recursive: true });
-      fs.writeFileSync(outFile, out, "utf8");
-      console.error(`Scris: ${outFile} (${Buffer.byteLength(out, "utf8")} bytes)`);
+      const fullPath = path.resolve(outFile);
+      fs.mkdirSync(path.dirname(fullPath), { recursive: true });
+      fs.writeFileSync(fullPath, out, "utf8");
+      console.error(`Scris: ${fullPath} (${Buffer.byteLength(out, "utf8")} bytes)`);
     } else {
       process.stdout.write(out);
     }
